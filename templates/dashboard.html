@@ -10,7 +10,7 @@
         <!-- Dynamic welcome name -->
         <h1>Welcome, {{ name }}! 🌸</h1>
         <p>Your personal Smart Life Planner</p>
-        
+
         <!-- Logout Button -->
         <a href="{{ url_for('logout') }}" class="logout">Logout</a>
 
@@ -21,20 +21,20 @@
                 <p>Organize your daily activities.</p>
             </div>
 
-            <!-- Study Planner Card -->
-            <div class="card">
+            <!-- Study Planner Card (Linked to /study route) -->
+            <div class="card" onclick="window.location.href='{{ url_for('study_planner') }}';">
                 <h2>📚 Study Planner</h2>
                 <p>Plan your study sessions and goals.</p>
             </div>
 
-            <!-- Habit Tracker Card -->
-            <div class="card">
+            <!-- Habit Tracker Card (Linked to /habits route) -->
+            <div class="card" onclick="window.location.href='{{ url_for('habit_tracker') }}';">
                 <h2>🌱 Habit Tracker</h2>
                 <p>Build positive daily habits.</p>
             </div>
 
-            <!-- Reminders Card -->
-            <div class="card">
+            <!-- Reminders Card (Linked to /reminders route) -->
+            <div class="card" onclick="window.location.href='{{ url_for('reminders') }}';">
                 <h2>⏰ Reminders</h2>
                 <p>Keep track of important tasks.</p>
             </div>
