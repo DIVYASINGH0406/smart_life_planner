@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Habit Tracker - Smart Life Planner</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h1>🌱 Habit Tracker</h1>
+        <p>Build positive daily habits and track your streak.</p>
+
+        <!-- Add Habit Form -->
+        <form method="POST">
+            <input type="text" name="habit_name" placeholder="Enter a new habit (e.g., Read 20 mins)" required>
+            <button type="submit">Add Habit</button>
+        </form>
+
+        <br>
+        <h3>Your Habits:</h3>
+        <ul style="list-style-type: none; padding: 0; text-align: left;">
+            {% for h in habits %}
+                <li style="background: #f1f3f5; padding: 8px 12px; margin: 5px 0; border-radius: 4px; display: flex; justify-content: space-between; align-items: center;">
+                    <div>
+                        <strong>{{ h["habit_name"] }}</strong>
+                        <br>
+                        <small style="color: #555;">Streak: {{ h["streak"] }} day(s)</small>
+                    </div>
+                    <form method="POST" action="{{ url_for('check_habit', habit_id=h['id']) }}" style="margin: 0;">
+                        {% if h["last_completed"] == today_str %}
+                            <button type="submit" disabled>Completed Today</button>
+                        {% else %}
+                            <button type="submit">Check In</button>
+                        {% endif %}
+                    </form>
+                </li>
+            {% else %}
+                <li style="color: #666; text-align: center;">No habits added yet.</li>
+            {% endfor %}
+        </ul>
+
+        <br>
+        <a href="{{ url_for('dashboard') }}">Back to Dashboard</a>
+    </div>
+</body>
+</html>

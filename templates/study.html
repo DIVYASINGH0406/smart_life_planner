@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Study Planner - Smart Life Planner</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h1>📚 Study Planner</h1>
+        <p>Plan your study sessions, subjects, and topics.</p>
+
+        <!-- Add Study Topic Form -->
+        <form method="POST">
+            <input type="text" name="subject" placeholder="Subject (e.g., Python, DBMS)" required>
+            <input type="text" name="topic" placeholder="Topic to cover..." required>
+            <button type="submit">Add Topic</button>
+        </form>
+
+        <br>
+        <h3>Your Study Topics:</h3>
+        <ul style="list-style-type: none; padding: 0; text-align: left;">
+            {% for item in study_items %}
+                <li style="background: #f1f3f5; padding: 8px 12px; margin: 5px 0; border-radius: 4px; display: flex; justify-content: space-between; align-items: center;">
+                    <span style="{{ 'text-decoration: line-through; color: #666;' if item['completed'] else '' }}">
+                        <strong>{{ item["subject"] }}:</strong> {{ item["topic"] }}
+                    </span>
+                    <form method="POST" action="{{ url_for('toggle_study_item', item_id=item['id']) }}" style="margin: 0;">
+                        <button type="submit">
+                            {{ "Undo" if item["completed"] else "Mark Done" }}
+                        </button>
+                    </form>
+                </li>
+            {% else %}
+                <li style="color: #666; text-align: center;">No study topics added yet.</li>
+            {% endfor %}
+        </ul>
+
+        <br>
+        <a href="{{ url_for('dashboard') }}">Back to Dashboard</a>
+    </div>
+</body>
+</html>

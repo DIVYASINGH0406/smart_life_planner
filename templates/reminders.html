@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Reminders - Smart Life Planner</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h1>⏰ Reminders</h1>
+        <p>Keep track of important deadlines and tasks.</p>
+
+        <!-- Add Reminder Form -->
+        <form method="POST">
+            <input type="text" name="title" placeholder="Reminder title..." required>
+            <input type="date" name="due_date">
+            <button type="submit">Add Reminder</button>
+        </form>
+
+        <br>
+        <h3>Your Reminders:</h3>
+        <ul style="list-style-type: none; padding: 0; text-align: left;">
+            {% for r in reminders %}
+                <li style="background: #f1f3f5; padding: 8px 12px; margin: 5px 0; border-radius: 4px; display: flex; justify-content: space-between; align-items: center;">
+                    <div style="{{ 'text-decoration: line-through; color: #666;' if r['is_done'] else '' }}">
+                        <strong>{{ r["title"] }}</strong>
+                        {% if r["due_date"] %}
+                            <br>
+                            <small style="color: #555;">Due: {{ r["due_date"] }}</small>
+                        {% endif %}
+                    </div>
+                    {% if not r["is_done"] %}
+                        <form method="POST" action="{{ url_for('mark_reminder_done', reminder_id=r['id']) }}" style="margin: 0;">
+                            <button type="submit">Done</button>
+                        </form>
+                    {% else %}
+                        <span style="color: #2e7d32; font-size: 0.9em;">Done</span>
+                    {% endif %}
+                </li>
+            {% else %}
+                <li style="color: #666; text-align: center;">No reminders added yet.</li>
+            {% endfor %}
+        </ul>
+
+        <br>
+        <a href="{{ url_for('dashboard') }}">Back to Dashboard</a>
+    </div>
+</body>
+</html>
